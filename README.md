@@ -1,6 +1,5 @@
 # IA Embarqué
 
-#Je fais un test ici
 
 ## Getting started
 
