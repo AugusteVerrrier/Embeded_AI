@@ -1,0 +1,179 @@
+ST Edge AI Core v2.2.0-20266 2adc00962
+Created date          : 2026-03-23 00:33:34
+Parameters            : generate --target stm32l4 --name pred_maintenance -m C:/Users/aug/IA_embarque/ia-embarque/model.h5 --compression none --verbosity 1 --workspace C:/Users/aug/AppData/Local/Temp/mxAI_workspace29628071041180017744200364871917571 --output C:/Users/aug/.stm32cubemx/pred_maintenance_output
+
+Exec/report summary (generate)
+-----------------------------------------------------------------------------------------------------------
+model file         :   C:\Users\aug\IA_embarque\ia-embarque\model.h5                                       
+type               :   keras                                                                               
+c_name             :   pred_maintenance                                                                    
+compression        :   none                                                                                
+options            :   allocate-inputs, allocate-outputs                                                   
+optimization       :   balanced                                                                            
+target/series      :   stm32l4                                                                             
+workspace dir      :   C:\Users\aug\AppData\Local\Temp\mxAI_workspace29628071041180017744200364871917571   
+output dir         :   C:\Users\aug\.stm32cubemx\pred_maintenance_output                                   
+model_fmt          :   float                                                                               
+model_name         :   model                                                                               
+model_hash         :   0x0a88ee231fc0e9125bf49325b8b26505                                                  
+params #           :   929 items (3.63 KiB)                                                                
+-----------------------------------------------------------------------------------------------------------
+input 1/1          :   'input_0', f32(1x11), 44 Bytes, activations                                         
+output 1/1         :   'dense_17', f32(1x1), 4 Bytes, activations                                          
+macc               :   987                                                                                 
+weights (ro)       :   3,716 B (3.63 KiB) (1 segment)                                                      
+activations (rw)   :   192 B (192 B) (1 segment) *                                                         
+ram (total)        :   192 B (192 B) = 192 + 0 + 0                                                         
+-----------------------------------------------------------------------------------------------------------
+(*) 'input'/'output' buffers are allocated in the activations buffer
+
+Model name - model
+------ -------------------------------- ------------ ------------ ------ ---------------- --- ----------------- --------------- ------------------------------- 
+m_id   layer (type,original)            oshape       param/size     macc     connected to   | c_size            c_macc          c_type                          
+------ -------------------------------- ------------ ------------ ------ ---------------- --- ----------------- --------------- ------------------------------- 
+0      input_0 (Input, None)            [b:1,c:11]                                          | +1,536(+100.0%)   +416(+100.0%)   Dense_/Nonlinearity_[0, 1]      
+       dense_15_dense (Dense, Dense)    [b:1,c:32]   384/1,536       384          input_0   | -1,536(-100.0%)   -384(-100.0%)   
+       dense_15 (Nonlinearity, Dense)   [b:1,c:32]                    32   dense_15_dense   |                   -32(-100.0%)    
+------ -------------------------------- ------------ ------------ ------ ---------------- --- ----------------- --------------- ------------------------------- 
+1      dense_16_dense (Dense, Dense)    [b:1,c:16]   528/2,112       528         dense_15   |                   +16(+3.0%)      Dense_/Nonlinearity_[2, 3]      
+       dense_16 (Nonlinearity, Dense)   [b:1,c:16]                    16   dense_16_dense   |                   -16(-100.0%)    
+------ -------------------------------- ------------ ------------ ------ ---------------- --- ----------------- --------------- ------------------------------- 
+2      dense_17_dense (Dense, Dense)    [b:1,c:1]    17/68            17         dense_16   |                   +10(+58.8%)     Dense_/Nonlinearity_[o][4, 5]   
+       dense_17 (Nonlinearity, Dense)   [b:1,c:1]                     10   dense_17_dense   |                   -10(-100.0%)    
+------ -------------------------------- ------------ ------------ ------ ---------------- --- ----------------- --------------- ------------------------------- 
+model/c-model: macc=987/987  weights=3,716/3,716  activations=--/192 io=--/0
+
+
+
+Generated C-graph summary
+------------------------------------------------------------------------------------------------------------------------
+model name            : model
+c-name                : pred_maintenance
+c-node #              : 6
+c-array #             : 13
+activations size      : 192 (1 segment)
+weights size          : 3716 (1 segment)
+macc                  : 987
+inputs                : ['input_0_output']
+outputs               : ['dense_17_output']
+
+C-Arrays (13)
+------ ------------------------ ----------- ------------------------- ------------- --------- 
+c_id   name (*_array)           item/size   domain/mem-pool           c-type        comment   
+------ ------------------------ ----------- ------------------------- ------------- --------- 
+0      dense_15_dense_bias      32/128      weights/weights           const float             
+1      dense_15_dense_output    32/128      activations/**default**   float                   
+2      dense_15_dense_weights   352/1408    weights/weights           const float             
+3      dense_15_output          32/128      activations/**default**   float                   
+4      dense_16_dense_bias      16/64       weights/weights           const float             
+5      dense_16_dense_output    16/64       activations/**default**   float                   
+6      dense_16_dense_weights   512/2048    weights/weights           const float             
+7      dense_16_output          16/64       activations/**default**   float                   
+8      dense_17_dense_bias      1/4         weights/weights           const float             
+9      dense_17_dense_output    1/4         activations/**default**   float                   
+10     dense_17_dense_weights   16/64       weights/weights           const float             
+11     dense_17_output          1/4         activations/**default**   float         /output   
+12     input_0_output           11/44       activations/**default**   float         /input    
+------ ------------------------ ----------- ------------------------- ------------- --------- 
+
+C-Layers (6)
+------ ---------------- ---- --------------- ------ ------ --------------------------- ------------------ 
+c_id   name (*_layer)   id   layer_type      macc   rom    tensors                     shape (array id)   
+------ ---------------- ---- --------------- ------ ------ --------------------------- ------------------ 
+0      dense_15_dense   0    Dense           384    1536   I: input_0_output           f32(1x11) (12)     
+                                                           W: dense_15_dense_weights   f32(32x11) (2)     
+                                                           W: dense_15_dense_bias      f32(32) (0)        
+                                                           O: dense_15_dense_output    f32(1x32) (1)      
+------ ---------------- ---- --------------- ------ ------ --------------------------- ------------------ 
+1      dense_15         0    Nonlinearity    32     0      I: dense_15_dense_output    f32(1x32) (1)      
+                                                           O: dense_15_output          f32(1x32) (3)      
+------ ---------------- ---- --------------- ------ ------ --------------------------- ------------------ 
+2      dense_16_dense   1    Dense           528    2112   I: dense_15_output          f32(1x32) (3)      
+                                                           W: dense_16_dense_weights   f32(16x32) (6)     
+                                                           W: dense_16_dense_bias      f32(16) (4)        
+                                                           O: dense_16_dense_output    f32(1x16) (5)      
+------ ---------------- ---- --------------- ------ ------ --------------------------- ------------------ 
+3      dense_16         1    Nonlinearity    16     0      I: dense_16_dense_output    f32(1x16) (5)      
+                                                           O: dense_16_output          f32(1x16) (7)      
+------ ---------------- ---- --------------- ------ ------ --------------------------- ------------------ 
+4      dense_17_dense   2    Dense           17     68     I: dense_16_output          f32(1x16) (7)      
+                                                           W: dense_17_dense_weights   f32(1x16) (10)     
+                                                           W: dense_17_dense_bias      f32(1) (8)         
+                                                           O: dense_17_dense_output    f32(1x1) (9)       
+------ ---------------- ---- --------------- ------ ------ --------------------------- ------------------ 
+5      dense_17         2    Nonlinearity    10     0      I: dense_17_dense_output    f32(1x1) (9)       
+                                                           O: dense_17_output          f32(1x1) (11)      
+------ ---------------- ---- --------------- ------ ------ --------------------------- ------------------ 
+
+
+
+Number of operations per c-layer
+------- ------ ------------------------- ----- -------------- 
+c_id    m_id   name (type)                 #op           type 
+------- ------ ------------------------- ----- -------------- 
+0       0      dense_15_dense (Dense)      384   smul_f32_f32 
+1       0      dense_15 (Nonlinearity)      32     op_f32_f32 
+2       1      dense_16_dense (Dense)      528   smul_f32_f32 
+3       1      dense_16 (Nonlinearity)      16     op_f32_f32 
+4       2      dense_17_dense (Dense)       17   smul_f32_f32 
+5       2      dense_17 (Nonlinearity)      10     op_f32_f32 
+------- ------ ------------------------- ----- -------------- 
+total                                      987 
+
+Number of operation types
+---------------- ----- ----------- 
+operation type       #           % 
+---------------- ----- ----------- 
+smul_f32_f32       929       94.1% 
+op_f32_f32          58        5.9% 
+
+Complexity report (model)
+------ ---------------- ------------------------- ------------------------- -------- 
+m_id   name             c_macc                    c_rom                     c_id     
+------ ---------------- ------------------------- ------------------------- -------- 
+0      input_0          ||||||||||||      42.1%   |||||||||||       41.3%   [0, 1]   
+1      dense_16_dense   ||||||||||||||||  55.1%   ||||||||||||||||  56.8%   [2, 3]   
+2      dense_17_dense   |                  2.7%   |                  1.8%   [4, 5]   
+------ ---------------- ------------------------- ------------------------- -------- 
+macc=987 weights=3,716 act=192 ram_io=0
+ 
+ Requested memory size by section - "stm32l4" target
+ ------------------------------ ------- -------- ------- ----- 
+ module                            text   rodata    data   bss 
+ ------------------------------ ------- -------- ------- ----- 
+ NetworkRuntime1020_CM4_GCC.a     6,600        0       0     0 
+ pred_maintenance.o                 540       48   1,748   148 
+ pred_maintenance_data.o             48       16      88     0 
+ lib (toolchain)*                   614       24       0     0 
+ ------------------------------ ------- -------- ------- ----- 
+ RT total**                       7,802       88   1,836   148 
+ ------------------------------ ------- -------- ------- ----- 
+ weights                              0    3,720       0     0 
+ activations                          0        0       0   192 
+ io                                   0        0       0     0 
+ ------------------------------ ------- -------- ------- ----- 
+ TOTAL                            7,802    3,808   1,836   340 
+ ------------------------------ ------- -------- ------- ----- 
+ *  toolchain objects (libm/libgcc*)
+ ** RT AI runtime objects (kernels+infrastructure)
+  
+  Summary - "stm32l4" target
+  ---------------------------------------------------
+               FLASH (ro)      %*   RAM (rw)       % 
+  ---------------------------------------------------
+  RT total          9,726   72.3%      1,984   91.2% 
+  ---------------------------------------------------
+  TOTAL            13,446              2,176         
+  ---------------------------------------------------
+  *  rt/total
+
+
+Generated files (7)
+---------------------------------------------------------------------------------- 
+C:\Users\aug\.stm32cubemx\pred_maintenance_output\pred_maintenance_data_params.h   
+C:\Users\aug\.stm32cubemx\pred_maintenance_output\pred_maintenance_data_params.c   
+C:\Users\aug\.stm32cubemx\pred_maintenance_output\pred_maintenance_data.h          
+C:\Users\aug\.stm32cubemx\pred_maintenance_output\pred_maintenance_data.c          
+C:\Users\aug\.stm32cubemx\pred_maintenance_output\pred_maintenance_config.h        
+C:\Users\aug\.stm32cubemx\pred_maintenance_output\pred_maintenance.h               
+C:\Users\aug\.stm32cubemx\pred_maintenance_output\pred_maintenance.c               
